@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Ujay Ganteng Banget Buwat Mica 🌸</title>
+    <!-- Import Fonts yang manis -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-grad-start: #fff0f3; /* Lavender Blush */
+            --bg-grad-end: #ffccd5;   /* Bubblegum */
+            --primary-pink: #ff758f;
+            --soft-white: rgba(255, 255, 255, 0.9);
+            --text-dark: #800f2f;
+            --accent-gold: #ffba08;
+            --shadow-soft: 0 10px 40px rgba(255, 117, 143, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* --- CONTAINER UTAMA --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: var(--soft-white);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            max-width: 90%;
+            width: 500px;
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .container.hidden {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(to right, #ff758f, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 2px 4px rgba(255, 117, 143, 0.2));
+        }
+
+        .subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: #a4133c;
+            font-weight: 600;
+        }
+
+        /* Hati Besar */
+        .big-heart-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 1rem 0 2rem 0;
+        }
+
+        .big-heart {
+            font-size: 7rem;
+            cursor: pointer;
+            display: inline-block;
+            filter: drop-shadow(0 10px 15px rgba(255, 0, 0, 0.15));
+            animation: softBeat 2.5s infinite ease-in-out;
+            transition: transform 0.2s;
+        }
+
+        .big-heart:hover {
+            transform: scale(1.1);
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff758f, #ff4d6d);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        /* --- MESSAGE MODAL (SURAT CINTA) --- */
+        .message-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            z-index: 20;
+            width: 90%;
+            max-width: 550px;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            border: 3px solid #fff0f3;
+        }
+
+        .message-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .message-content h2 {
+            font-family: 'Pacifico', cursive;
+            color: #c9184a;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .typing-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #590d22;
+            white-space: pre-wrap;
+            font-weight: 500;
+            min-height: 100px;
+        }
+
+        .nav-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .small-btn {
+            background: #fff0f3;
+            color: #c9184a;
+            border: 2px solid #ffccd5;
+            padding: 10px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .small-btn:hover {
+            background: #ffccd5;
+            transform: scale(1.05);
+        }
+
+        /* --- CODE ENTRY MODAL (Overlay Kode Rahasia) --- */
+        #code-modal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            z-index: 25;
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            border: 3px solid var(--primary-pink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #code-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        #code-modal h2 {
+            font-family: 'Pacifico', cursive;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        #code-modal p {
+            font-family: 'Quicksand', sans-serif;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* FONT INPUT DIGANTI KE PACIFICO (HANDWRITTEN) */
+        .code-input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 2px solid #ffccd5;
+            font-family: 'Pacifico', cursive; /* <-- Ganti Font disini */
+            font-size: 1.3rem; /* Agar mudah dibaca */
+            text-align: center;
+            outline: none;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            transition: 0.3s;
+            letter-spacing: 1px; /* Biar lebih elegan */
+        }
+
+        .code-input:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 15px rgba(255, 117, 143, 0.3);
+        }
+
+        /* --- ULTIMATE OVERLAY (Pesan Akhir) --- */
+        #ultimate-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 240, 243, 0.95);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .ultimate-box {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(201, 24, 74, 0.15);
+            border: 4px solid #ffccd5;
+            position: relative;
+        }
+        
+        .ultimate-box::before, .ultimate-box::after {
+            content: '❤️';
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s infinite ease-in-out;
+        }
+        .ultimate-box::before { top: -20px; left: -20px; }
+        .ultimate-box::after { bottom: -20px; right: -20px; animation-delay: 1.5s; }
+
+        .ultimate-title {
+            font-family: 'Pacifico', cursive;
+            color: #ff758f;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .ultimate-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #590d22;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+
+        .close-ultimate {
+            margin-top: 30px;
+            background: #ffccd5;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-ultimate:hover {
+            background: #ff758f;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes softBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 1.5s ease-out forwards;
+            font-size: 1.5rem;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .big-heart { font-size: 5.5rem; }
+            .ultimate-text { font-size: 1.2rem; }
+            .code-input { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Halaman Utama -->
+    <main class="container" id="intro-container">
+        <h1>Hai, Mica!</h1>
+        <p class="subtitle">Ada hal kecil yang spesial... 🌸</p>
+        
+        <div class="big-heart-wrapper">
+            <div class="big-heart" id="main-heart">💖</div>
+        </div>
+        
+        <button class="btn" id="open-btn">Buka Pesan Cinta</button>
+    </main>
+
+    <!-- Halaman Pesan (Surat) -->
+    <section class="message-screen" id="message-modal">
+        <div class="message-content">
+            <h2 id="msg-title">Hello Sayang</h2>
+            <div class="typing-text" id="msg-text"></div>
+            
+            <div class="nav-btns">
+                <button class="small-btn" id="prev-btn" style="visibility: hidden;">Kembali</button>
+                <button class="small-btn" id="next-btn">Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlay Kode Rahasia (Muncul di Akhir) -->
+    <div id="code-modal">
+        <h2>Ujay Sayang Mica... ❤️</h2>
+        <p>Masukin kata kunci spesialnya ya buat buka kejutan!</p>
+        <!-- Font di sini sudah bukan latin standar lagi -->
+        <input type="text" class="code-input" id="final-code-input" placeholder="tanya ke aku mweheheh" autocomplete="off">
+        <button class="btn" id="submit-code-btn">Buka Iniiii 🎁</button>
+    </div>
+
+    <!-- Ultimate Overlay (Pesan Roblox) -->
+    <div id="ultimate-overlay">
+        <div class="ultimate-box">
+            <div class="ultimate-title">UJAYYY SAYANG MICAAAAAA💖</div>
+            <div class="ultimate-text" id="ultimate-content"></div>
+            <button class="close-ultimate" onclick="location.reload()">LOPYUUUUU MUACHHHHHHHGG</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * LOGIC: SURAT -> KODE RAHASIA -> PESAN AKHIR
+         */
+
+        // --- 1. BACKGROUND ANIMATION ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let bubbles = [];
+        const softEmojis = ['🌸', '💖', '☁️', '✨', '🍬', '🌷', '💘', '💝', '💓'];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Bubble {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.speed = 0.3 + Math.random() * 1.5;
+                this.size = 15 + Math.random() * 30;
+                this.text = softEmojis[Math.floor(Math.random() * softEmojis.length)];
+                this.opacity = 0.3 + Math.random() * 0.4;
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = 0.02 + Math.random() * 0.03;
+            }
+            update() {
+                this.y -= this.speed;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.5;
+                if (this.y < -50) {
+                    this.y = height + 50;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillText(this.text, this.x, this.y);
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function initBubbles() {
+            bubbles = [];
+            for (let i = 0; i < 50; i++) bubbles.push(new Bubble());
+        }
+        function animateBg() {
+            ctx.clearRect(0, 0, width, height);
+            bubbles.forEach(b => { b.update(); b.draw(); });
+            requestAnimationFrame(animateBg);
+        }
+        initBubbles();
+        animateBg();
+
+        // --- 2. INTERACTION EFFECTS ---
+        const mainHeart = document.getElementById('main-heart');
+        mainHeart.addEventListener('click', (e) => {
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.innerText = '❤️';
+                p.className = 'particle';
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 50 + Math.random() * 100;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist - 50 + 'px');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1500);
+            }
+        });
+
+        // --- 3. MESSAGE SYSTEM (SURAT) ---
+        const openBtn = document.getElementById('open-btn');
+        const introContainer = document.getElementById('intro-container');
+        const messageModal = document.getElementById('message-modal');
+        const msgTitle = document.getElementById('msg-title');
+        const msgText = document.getElementById('msg-text');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const codeModal = document.getElementById('code-modal');
+
+        const messages = [
+            {
+                title: "Hai Mica...",
+                text: "Makasih ya udah mau buka ini.\n\nCuma mau bilang, sejak kenal kamu, hari-hariku jadi terasa lebih ringan dan berwarna. Kamu tuh kayak pelangi di hari yang mendung."
+            },
+            {
+                title: "Kenal Kamu...",
+                text: "Entah gimana ceritanya, tapi aku bersyukur banget bisa nemuin orang se-manis kamu.\n\nSetiap ngobrol sama kamu, rasanya tuh beda. Ada rasa nyaman yang nggak bisa aku jelasin."
+            },
+            {
+                title: "Walaupun...",
+                text: "Kamu itu sibuk banget! Mwehehehe. Tapi aku ngerti kok.\n\nYang penting, di sela-sela kesibukan kamu, kamu masih mau ngasih waktu buat aku, itu udah lebih dari cukup."
+            },
+            {
+                title: "Satu Lagi...",
+                text: "Aku sayang banget sama kamu, Mica.\n\nPencet anu yaa itu apa namanya adalah pokoknya mweheheheh, ada hal terakhir yang mau aku tunjukin..."
+            }
+        ];
+
+        let currentMsg = 0;
+        let isTyping = false;
+
+        function typeText(text, el, callback) {
+            isTyping = true;
+            el.innerHTML = "";
+            let i = 0;
+            const speed = 45;
+            function type() {
+                if (i < text.length) {
+                    if (text.charAt(i) === '\n') el.innerHTML += '<br>';
+                    else el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    isTyping = false;
+                    if(callback) callback();
+                }
+            }
+            type();
+        }
+
+        function showMsg(index) {
+            if (index < 0 || index >= messages.length) return;
+            currentMsg = index;
+            msgTitle.innerText = messages[index].title;
+            
+            prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
+            
+            if (index === messages.length - 1) {
+                nextBtn.innerText = "SIKRITTTTTT😱😱";
+            } else {
+                nextBtn.innerText = "Lanjut ";
+            }
+
+            typeText(messages[index].text, msgText);
+        }
+
+        openBtn.addEventListener('click', () => {
+            introContainer.classList.add('hidden');
+            messageModal.classList.add('active');
+            showMsg(0);
+            triggerConfetti();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (isTyping) return;
+            
+            if (currentMsg === messages.length - 1) {
+                messageModal.classList.remove('active');
+                setTimeout(() => {
+                    codeModal.classList.add('active');
+                }, 300);
+            } else {
+                showMsg(currentMsg + 1);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (isTyping) return;
+            showMsg(currentMsg - 1);
+        });
+
+        // --- 4. SECRET CODE LOGIC (Overlay Baru) ---
+        const finalCodeInput = document.getElementById('final-code-input');
+        const submitCodeBtn = document.getElementById('submit-code-btn');
+        const ultimateOverlay = document.getElementById('ultimate-overlay');
+        const ultimateContent = document.getElementById('ultimate-content');
+
+        const secretMessage = `Hi mica, mungkin klo ga karena roblox, aku gabisa nemuin org yang aku sayang ini, aku bersyukur bgt bisa kenal sm kamu, bisa call an bisa mabar sm kmu tiap hari, ya walaupun kmu sibuk si mwhehehe, tapiiiiiiiii, aku sayanggg kooo sm kamuuuu butttt jmbuttt mwehehehe, intinya i always love u MICAAAAA LOPYUUUY WOIIII PLERRRRR🤑🤡😛🤨😗😜😗😋😗😋😘🥰😗😋😗🤨😗🧐😘😋😋🥰😘😍😍😌`;
+
+        function checkCode() {
+            const val = finalCodeInput.value.toLowerCase().trim();
+            if (val === "i love u mica") {
+                activateSecretMode();
+            } else {
+                finalCodeInput.style.borderColor = 'red';
+                finalCodeInput.animate([
+                    { transform: 'translateX(0)' },
+                    { transform: 'translateX(-10px)' },
+                    { transform: 'translateX(10px)' },
+                    { transform: 'translateX(0)' }
+                ], { duration: 300 });
+                setTimeout(() => finalCodeInput.style.borderColor = '#ffccd5', 1000);
+            }
+        }
+
+        submitCodeBtn.addEventListener('click', checkCode);
+        finalCodeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkCode();
+        });
+
+        function activateSecretMode() {
+            codeModal.classList.remove('active');
+            
+            const flash = document.createElement('div');
+            flash.style.position = 'fixed';
+            flash.style.top = 0; flash.style.left = 0;
+            flash.style.width = '100%'; flash.style.height = '100%';
+            flash.style.background = 'white';
+            flash.style.zIndex = '1000';
+            flash.style.opacity = '1';
+            flash.style.transition = 'opacity 2s ease-out';
+            document.body.appendChild(flash);
+            setTimeout(() => { flash.style.opacity = '0'; }, 50);
+            setTimeout(() => { flash.remove(); }, 2000);
+
+            ultimateOverlay.style.display = 'flex';
+            typeText(secretMessage, ultimateContent, () => {
+                startRain();
+            });
+        }
+
+        // --- 5. EFFECTS ---
+        function triggerConfetti() {
+            for(let i=0; i<40; i++) createSoftConfetti();
+        }
+
+        function createSoftConfetti() {
+            const c = document.createElement('div');
+            c.style.position = 'fixed';
+            c.style.width = '12px'; c.style.height = '12px';
+            c.style.background = ['#ff758f', '#ffccd5', '#fff0f3', '#ffb3c1'][Math.floor(Math.random()*4)];
+            c.style.left = '50%'; c.style.top = '50%';
+            c.style.borderRadius = '50%';
+            c.style.zIndex = '2000';
+            document.body.appendChild(c);
+
+            const angle = Math.random() * Math.PI * 2;
+            const vel = 4 + Math.random() * 8;
+            let x = 0, y = 0, rot = 0;
+
+            const anim = setInterval(() => {
+                x += Math.cos(angle) * vel;
+                y += Math.sin(angle) * vel + 1.5; 
+                rot += 5;
+                c.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+                if (y > window.innerHeight) { clearInterval(anim); c.remove(); }
+            }, 20);
+        }
+
+        function startRain() {
+            let interval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerText = '❤️❤💜💙💚🧡🖤🖤❤💙💙❤💙💚💚❤‍🔥❤‍🔥❤‍🩹❤‍🩹❣️❣️🧡🖤🧡💕💕🧡💜❣️❤‍🩹❤💜💜💕💕💕💜💜❤';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = '1.2rem';
+                heart.style.opacity = '0.6';
+                heart.style.zIndex = '1001';
+                heart.style.transition = 'top 3s linear, opacity 3s';
+                document.body.appendChild(heart);
+                setTimeout(() => {
+                    heart.style.top = '110vh';
+                    heart.style.opacity = '0';
+                }, 50);
+                setTimeout(() => heart.remove(), 3500);
+            }, 200);
+            setTimeout(() => clearInterval(interval), 10000);
+        }
+    </script>
+</body>
+</html>
